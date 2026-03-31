@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI News Feed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <div>
+          <h1>AI News Feed</h1>
+          <p class="tagline">Trending stories, ranked by the crowd</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="source-badge">via Hacker News</span>
+        <button id="refresh-btn" onclick="loadNews()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          Refresh
+        </button>
+      </div>
+    </div>
+    <div id="last-updated"></div>
+  </header>
+
+  <main>
+    <div id="stats-bar" class="stats-bar hidden">
+      <span id="story-count"></span>
+      <span class="dot">·</span>
+      <span id="top-score"></span>
+    </div>
+
+    <div id="feed"></div>
+
+    <div id="loader" class="loader-wrap">
+      <div class="spinner"></div>
+      <p>Fetching trending AI stories…</p>
+    </div>
+
+    <div id="error" class="error-wrap hidden">
+      <span>⚠️</span>
+      <p>Failed to load stories. <a href="#" onclick="loadNews(); return false;">Try again</a></p>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
